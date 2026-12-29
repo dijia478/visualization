@@ -78,7 +78,7 @@ public class LoanController {
 
     private LoanBO convertParam(StockLoanDTO data, LoanUtil.PreparedLoan prepared) {
         return LoanBO.builder()
-                .amount(BigDecimal.valueOf(data.getAmount()).movePointRight(4))
+                .amount(data.getAmount().movePointRight(4))
                 .month(BigDecimal.valueOf(data.getYear() * 12L))
                 .rate(prepared.getInitialRate())
                 .type(data.getType())
@@ -109,7 +109,7 @@ public class LoanController {
             return;
         }
         for (PrepaymentDTO event : data.getPrepaymentList()) {
-            if (event.getRepayment().compareTo(BigDecimal.valueOf(data.getAmount())) > 0) {
+            if (event.getRepayment().compareTo(data.getAmount()) > 0) {
                 throw new LoanException(ResultEnum.REPAYMENT_TOO_BIG);
             }
         }

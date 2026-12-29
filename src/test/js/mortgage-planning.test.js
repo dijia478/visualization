@@ -65,7 +65,6 @@ function client(request) {
         if (!nodes.has(selector)) nodes.set(selector, element(selector.slice(1)));
         return nodes.get(selector);
     }
-    node("#planning-goal").value = "PAYMENT";
     const api = planning().createPlanner({
         document: { querySelector: node, querySelectorAll: () => [], createElement: () => element() },
         request, today: () => "2026-10-22", updateDate() {}, adopt() {},
@@ -93,6 +92,24 @@ test("贷款条件改变后，已经发出的比较请求即使返回也不能�
     assert.equal(node("#compare-btn").disabled, true);
 });
 
+test("收起试算时取消未完成的请求，重新展开可以继续试算", async () => {
+    let resolve, signal;
+    const { node, submit } = client((url, body, abortSignal) => {
+        signal = abortSignal;
+        return new Promise(done => { resolve = done; });
+    });
+    node("#planning").open = true;
+    submit();
+    node("#planning").open = false;
+    node("#planning").handlers.toggle();
+    assert.equal(signal.aborted, true);
+    resolve({ scenarios: [] });
+    await new Promise(setImmediate);
+    assert.equal(node("#planning-status").textContent, "");
+    assert.equal(node("#planning-error").hidden, true);
+    assert.equal(node("#compare-btn").disabled, false);
+});
+
 test("反推金额或日期编辑会取消进行中的请求，且不允许旧结果重新出现", async () => {
     let resolve;
     const { node, submit } = client(() => new Promise((done) => { resolve = done; }));
@@ -118,4 +135,14 @@ test("重新计算贷款后默认目标随新计划更新，用户手填的目�
     api.setLoan(loan, { monthLoanList: [{ dateFormat: "2027-02-27", principal: 100, repayment: 2500 }] });
     assert.equal(node("#target-payment").value, "1234.56");
     assert.equal(node("#target-payoff").value, "2027-02-27");
+});
+
+test("反复试算替换普通未来预还，不应留下零元还款记录", () => {
+    const loan = { type: 1, prepaymentList: [
+        { prepaymentDate: "2027-01-01", repayment: 10, newRate: null, newType: 1, repaymentType: 2 },
+    ] };
+    const proposal = { ...loan.prepaymentList[0], repayment: 20 };
+    const result = planning().proposalLoan(loan, "2026-12-01", proposal);
+    assert.deepEqual(result.prepaymentList, [proposal]);
+    assert.equal(loan.prepaymentList[0].repayment, 10);
 });

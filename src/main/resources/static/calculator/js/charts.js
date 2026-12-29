@@ -3,7 +3,10 @@
     "use strict";
     const touchLayout = () =>
         window.matchMedia("(max-width: 767px), (pointer: coarse)").matches;
-    const palette = ["#28745d", "#c5a270", "#7196a1", "#9b87ad"];
+    const compactLayout = () => window.matchMedia("(max-width: 767px)").matches;
+    const ink = "#142946", muted = "#546987";
+    const principalAndInterest = ["#087e82", "#ba670c"];
+    const palette = ["#1e57d4", ...principalAndInterest, "#8d52aa"];
     const labels = {
         month: "期数 / 日期",
         repayment: "当月还款",
@@ -30,13 +33,12 @@
         breakdownMonths,
         sheetRows,
         sheetWidth = 0,
+        jumpIndex,
+        jumpTarget,
         resizeTimer,
         rows = [];
-    const money = (n) =>
-        Number(n || 0).toLocaleString("zh-CN", {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2,
-        });
+    const currency = new Intl.NumberFormat("zh-CN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const money = (n) => currency.format(Number(n || 0));
     function mount(id, Kind, options, updateOptions = false) {
         const existing = plots.get(id);
         if (existing) {
@@ -133,11 +135,12 @@
                     maxHeightRatio: touchLayout() ? 0.4 : 0.22,
                     flipPage: false,
                     itemMarginBottom: 8,
-                    itemName: { style: { fontSize: 12, fill: "#65746f" } },
+                    itemName: { style: { fontSize: 12, fill: muted } },
                 },
                 xAxis: {
                     tickCount: 6,
                     label: {
+                        style: { fill: muted },
                         formatter: (value) => {
                             const date = new Date(/^\d+$/.test(String(value)) ? Number(value) : value);
                             return Number.isNaN(date.getTime()) ? String(value).slice(0, 7) : date.toISOString().slice(0, 7);
@@ -148,6 +151,7 @@
                 yAxis: {
                     tickCount: 5,
                     label: {
+                        style: { fill: muted },
                         formatter: (v) =>
                             Number(v) >= 10000
                                 ? (Number(v) / 10000).toFixed(1) + "万"
@@ -216,14 +220,14 @@
         const annotations = [], selected = events.find(event => event.key === selectedTrendEvent);
         if (today() >= first && today() <= last && selected?.date !== today()) annotations.push({
             type: "line", start: [today(), "min"], end: [today(), "max"],
-            style: { stroke: "#65746f", lineDash: [4, 4] },
-            text: { content: "今天", position: "end", autoRotate: false, style: { fill: "#65746f", fontSize: 12 } },
+            style: { stroke: "#687380", lineDash: [4, 4] },
+            text: { content: "今天", position: "end", autoRotate: false, style: { fill: muted, fontSize: 12 } },
         });
         if (selected) annotations.push({
             type: "line", start: [selected.date, "min"], end: [selected.date, "max"],
-            style: { stroke: selected.kind === "rate" ? "#526d76" : "#946824", lineDash: [4, 4], lineWidth: 2 },
+            style: { stroke: selected.kind === "rate" ? palette[0] : "#946824", lineDash: [4, 4], lineWidth: 2 },
             text: { content: (selected.date === today() ? "今天 · " : "") + selected.title,
-                position: "end", autoRotate: false, style: { fill: "#203b36", fontSize: 12 } },
+                position: "end", autoRotate: false, style: { fill: ink, fontSize: 12 } },
         });
         return annotations;
     }
@@ -244,12 +248,13 @@
                 data,
                 angleField: "value",
                 colorField: "name",
+                color: principalAndInterest,
                 radius: 0.9,
                 innerRadius: 0.77,
                 padding: [8, 0, 28, 0],
                 legend: {
                     position: "bottom",
-                    itemName: { style: { fill: "#65746f", fontSize: 12 } },
+                    itemName: { style: { fill: muted, fontSize: 12 } },
                 },
                 label: false,
                 tooltip: {
@@ -261,7 +266,7 @@
                 statistic: {
                     title: {
                         content: "利息占比",
-                        style: { fontSize: "12px", color: "#65746f" },
+                        style: { fontSize: "12px", color: muted },
                     },
                     content: {
                         content:
@@ -273,7 +278,7 @@
                             ).toFixed(1) + "%",
                         style: {
                             fontSize: "30px",
-                            color: "#203b36",
+                            color: ink,
                             fontWeight: 500,
                         },
                     },
@@ -292,7 +297,7 @@
             xField: "value",
             yField: "name",
             seriesField: "name",
-            color: ["#cbd5c8", palette[0]],
+            color: ["#71839e", palette[0]],
             legend: false,
             barWidthRatio: 0.35,
             padding: [14, 64, 34, 78],
@@ -300,14 +305,14 @@
                 tickCount: 3,
                 label: {
                     formatter: (v) => (Number(v) / 10000).toFixed(0) + "万",
-                    style: { fontSize: 12 },
+                    style: { fontSize: 12, fill: muted },
                 },
             },
-            yAxis: { label: { style: { fontSize: 12, fill: "#65746f" } } },
+            yAxis: { label: { style: { fontSize: 12, fill: muted } } },
             label: {
                 position: "right",
                 formatter: (row) => (row.value / 10000).toFixed(2) + "万",
-                style: { fill: "#203b36", fontSize: 12 },
+                style: { fill: ink, fontSize: 12 },
             },
             tooltip: {
                 formatter: (item) => ({
@@ -337,10 +342,11 @@
             {
                 data,
                 isStack: true,
+                color: principalAndInterest,
                 xField: "month",
                 yField: "value",
                 seriesField: "name",
-                legend: { position: "top" },
+                legend: { position: "top", itemName: { style: { fill: muted } } },
                 label: false,
                 slider: {
                     start: 0,
@@ -352,9 +358,10 @@
                         value: "¥ " + money(item.value),
                     }),
                 },
-                xAxis: { label: { autoHide: true } },
+                xAxis: { label: { autoHide: true, style: { fill: muted } } },
                 yAxis: {
                     label: {
+                        style: { fill: muted },
                         formatter: (v) => Number(v).toLocaleString("zh-CN"),
                     },
                 },
@@ -385,6 +392,7 @@
                 .filter((change) => Number(change.effectiveMonth) === row.month)
                 .forEach((change) => {
                     result.push({
+                        date: change.effectiveDate,
                         month:
                             (reasonLabels[change.reason] || "利率调整") +
                             " · " +
@@ -395,6 +403,8 @@
                 });
             const settlement = row.dateFormat === data.payoffDate && Number(row.principal) === 0;
             const entry = {
+                date: row.dateFormat,
+                settlement,
                 month: settlement ? "结清利息 · " + row.dateFormat : row.month + "（" + row.dateFormat + "）",
             };
             columns.slice(1).forEach((key) => {
@@ -425,6 +435,7 @@
                 )
                 .forEach((event) =>
                     result.push({
+                        date: event.prepaymentDate,
                         month: "提前还款 · " + event.prepaymentDate,
                         repayment: Number(event.repayment).toFixed(2),
                         principal: Number(event.repayment).toFixed(2),
@@ -435,9 +446,65 @@
         });
         return result;
     }
+    function renderMobileRows(host) {
+        const heading = element("div", undefined, "bill-columns bill-heading");
+        ["还款月份", "本次还款", "当日剩余本金"].forEach(label => heading.append(element("span", label)));
+        host.append(heading);
+        // 后端把两次扣款间的预还挂在前一期，手机按实际发生日期展示当日末的余额与累计。
+        const byDate = new Map(window.MortgageSchedule.progress(current).map(point => [point.dateFormat, point]));
+        const timeline = rows.slice(1).filter(row => row.event !== "prepayment" || Number(row.repayment) > 0)
+            .sort((a, b) => a.date.localeCompare(b.date));
+        timeline.push(rows[0]);
+        timeline.forEach(row => {
+            if (row.event === "rate") {
+                const note = element("div", undefined, "bill-rate");
+                note.dataset.date = row.date;
+                note.append(element("span", row.month), element("strong", row.annualRate));
+                host.append(note);
+                return;
+            }
+            const totals = byDate.get(row.date);
+            const details = element("details", undefined, "bill-row"),
+                summary = element("summary", undefined, "bill-columns");
+            if (row.date) details.dataset.date = row.date;
+            if (row.event) details.dataset.event = row.event;
+            if (row.settlement) details.dataset.event = "settlement";
+            if (row === rows[jumpIndex]) jumpTarget = summary;
+            const title = element("span", row.date ? row.date.slice(0, 7) : "总计");
+            if (row.isCurrent) {
+                details.dataset.current = "true";
+                title.append(element("small", "本月"));
+            }
+            if (row.settlement || row.event === "prepayment")
+                title.append(element("small", row.settlement ? "结清利息" : "提前还款"));
+            const payment = money(row.repayment), remaining = totals ? money(totals.remainPrincipal) : null;
+            summary.setAttribute("aria-label", (row.isCurrent ? "本月，" : "") + row.month + "，还款 " +
+                payment + " 元" + (remaining ? "，当日剩余本金 " + remaining + " 元" : ""));
+            summary.append(title, element("span", payment), element("span", remaining || "—"));
+            details.append(summary);
+            details.ontoggle = () => {
+                if (!details.open) return;
+                const list = element("dl", undefined, "bill-fields");
+                const values = { ...row, ...totals, month: row.month };
+                columns.forEach(key => {
+                    if (values[key] === undefined) return;
+                    const label = key === "repayment" && row.event ? "还款金额" : labels[key];
+                    const value = ["month", "interestBasis", "annualRate"].includes(key)
+                        ? values[key] : money(values[key]) + " 元";
+                    list.append(element("dt", label), element("dd", value));
+                });
+                details.append(list);
+                details.ontoggle = null;
+            };
+            host.append(details);
+        });
+    }
     function renderTextTable() {
-        const host = document.getElementById("accessible-table");
+        const host = document.getElementById("accessible-table"), mobile = compactLayout();
         host.replaceChildren();
+        host.scrollTop = 0;
+        host.setAttribute("aria-label", mobile ? "每期还款明细，点开一行查看详情" : "还款明细文本表格，可横向滚动");
+        if (mobile) return renderMobileRows(host);
         const table = document.createElement("table"),
             head = table.createTHead().insertRow(),
             body = table.createTBody();
@@ -450,12 +517,23 @@
         rows.forEach((row) => {
             const tr = body.insertRow();
             if (row.event) tr.dataset.event = row.event;
+            if (row === rows[jumpIndex]) jumpTarget = tr;
+            if (row.isCurrent) tr.dataset.current = "true";
             columns.forEach((key) => {
                 const td = tr.insertCell();
                 td.textContent = row[key] === undefined ? "—" : row[key];
             });
         });
         host.append(table);
+    }
+    function updateTableHint() {
+        const hint = document.getElementById("table-scroll-hint");
+        const { scrollX } = sheet.facet.getScrollOffset();
+        const atEnd = scrollX + sheetWidth >= sheet.facet.getRealWidth() - 1;
+        const text = atEnd
+            ? (touchLayout() ? "已到最右侧，向右滑返回" : "已到最右侧，向左滚动返回")
+            : (touchLayout() ? "右侧还有更多列，向左滑查看" : "右侧还有更多列，横向滚动查看");
+        if (hint.textContent !== text) hint.textContent = text;
     }
     function table() {
         const host = document.getElementById("schedule-table");
@@ -481,6 +559,7 @@
             if (dataChanged || sizeChanged) sheet.render(dataChanged);
             sheetRows = rows;
             sheetWidth = width;
+            updateTableHint();
             return;
         }
         sheet = new S2.TableSheet(
@@ -501,13 +580,15 @@
                             field: /.*/,
                             mapping: (value, row) => ({
                                 fill:
-                                    row.event === "prepayment"
-                                        ? "#fff3df"
-                                        : row.event === "rate"
-                                          ? "#edf5e7"
-                                          : row.event === "total"
-                                            ? "#e8f1e9"
-                                            : "#ffffff",
+                                    row.isCurrent
+                                        ? "#dce9ff"
+                                        : row.event === "prepayment"
+                                          ? "#fff3df"
+                                          : row.event === "rate"
+                                            ? "#ecf3ff"
+                                            : row.event === "total"
+                                              ? "#e7edf6"
+                                              : "#ffffff",
                             }),
                         },
                     ],
@@ -522,6 +603,8 @@
         sheet.render();
         sheetRows = rows;
         sheetWidth = width;
+        sheet.on(S2.S2Event.GLOBAL_SCROLL, updateTableHint);
+        updateTableHint();
         observer = new ResizeObserver(() => {
             if (host.hidden || Math.round(host.clientWidth) === sheetWidth)
                 return;
@@ -532,6 +615,7 @@
                     sheetWidth = next;
                     sheet.changeSheetSize(next, 490);
                     sheet.render(false);
+                    updateTableHint();
                 }
             }, 120);
         });
@@ -609,7 +693,9 @@
         const notes = {
             recent: recent.ended ? "计划已结束 · 展示最后 12 个月" : "从当前月份起展示 12 个月，尚未开始时从首月起展示",
             annual: "按实际还款日期归属自然年 · 点击年份展开月份",
-            all: "完整逐期明细 · 金额单位：元 · 支持切换文本表格",
+            all: compactLayout() && !document.getElementById("accessible-table").hidden
+                ? "点开看本金和利息，余额算到还款当天"
+                : "完整逐期明细 · 金额单位：元",
             events: "仅展示执行利率调整、提前还款及预计结清事件",
         };
         return { view: scheduleView, note: notes[scheduleView] + " · 历史金额按计划测算" };
@@ -621,6 +707,7 @@
         const all = scheduleView === "all", mode = document.getElementById("table-mode");
         const textMode = mode && mode.getAttribute && mode.getAttribute("aria-pressed") === "true";
         host.hidden = all;
+        document.getElementById("table-scroll-hint").hidden = !all || textMode;
         document.getElementById("schedule-table").hidden = !all || textMode;
         document.getElementById("accessible-table").hidden = !all || !textMode;
         if (mode) mode.hidden = !all;
@@ -640,6 +727,7 @@
                 host.append(item);
             });
         } else if (scheduleView === "events") host.append(eventList(window.MortgageSchedule.events(current, today())));
+        if (all && textMode) renderTextTable();
         if (all && !textMode) table();
     }
     function setView(view) {
@@ -650,9 +738,17 @@
             button.setAttribute("aria-pressed", String(button.dataset.scheduleView === view)));
     }
     function jumpToCurrent() {
-        setView("recent");
-        const host = document.getElementById("schedule-summary");
-        if (host && host.scrollIntoView) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        if (!current) return;
+        if (scheduleView !== "all") setView("all");
+        const host = document.getElementById("schedule-table");
+        if (host.hidden) {
+            jumpTarget.scrollIntoView({ block: "center", inline: "nearest" });
+            jumpTarget.focus?.({ preventScroll: true });
+        } else if (sheet) {
+            const target = sheet.facet.layoutResult.getCellMeta(jumpIndex, 0);
+            sheet.updateScrollOffset({ offsetX: { value: 0 }, offsetY: { value: target.y } });
+            host.scrollIntoView({ block: "nearest" });
+        }
     }
     function renderTimeline() {
         const host = document.getElementById("timeline-list");
@@ -665,7 +761,24 @@
         current = data;
         selectedTrendEvent = null;
         rows = makeRows(data);
-        renderTextTable();
+        const month = today().slice(0, 7), jump = document.getElementById("jump-current");
+        jumpIndex = rows.findIndex(row => !row.event && row.date.startsWith(month));
+        if (jumpIndex < 0) jumpIndex = rows.findIndex(row => row.event === "prepayment" &&
+            Number(row.repayment) > 0 && row.date.startsWith(month));
+        if (jumpIndex >= 0) {
+            rows[jumpIndex].isCurrent = true;
+            jump.textContent = "回到本月";
+        } else {
+            const upcoming = month < data.monthLoanList[0].dateFormat.slice(0, 7);
+            jumpIndex = rows.findIndex(row => !row.event);
+            if (!upcoming) {
+                rows.forEach((row, index) => {
+                    if (!row.event || (row.event === "prepayment" && Number(row.repayment) > 0))
+                        jumpIndex = index;
+                });
+            }
+            jump.textContent = upcoming ? "查看首期" : "查看末期";
+        }
         renderSchedule();
         renderTimeline();
         trend(kind);

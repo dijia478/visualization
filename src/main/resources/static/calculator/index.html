@@ -3,50 +3,56 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#153f38" />
+        <meta name="theme-color" content="#1e57d4" />
         <title>万户楼台 · 房贷与提前还款计算器</title>
         <link
             rel="icon"
-            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23153f38'/%3E%3Cpath d='M16 31L32 17L48 31V48H16ZM27 48V34H37V48' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E"
+            href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231e57d4'/%3E%3Cpath d='M16 31L32 17L48 31V48H16ZM27 48V34H37V48' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E"
         />
-        <link rel="stylesheet" href="css/index.css?v=20261022-chart-feedback-1" />
+        <link rel="stylesheet" href="css/index.css?v=quick-4" />
+        <link rel="stylesheet" href="css/schedule-mobile.css?v=quick-1" />
+        <script defer src="js/loan-memory.js?v=quick-3"></script>
         <script defer src="js/g2plot/dist/g2plot.min.js"></script>
         <script defer src="js/s2/dist/index.min.js"></script>
-        <script defer src="js/schedule.js?v=20261022-planning-1"></script>
-        <script defer src="js/charts.js?v=20261022-chart-feedback-1"></script>
+        <script defer src="js/schedule.js?v=mobile-2"></script>
+        <script defer src="js/charts.js?v=quick-3"></script>
         <script defer src="js/date-picker.js?v=20261021-defaults-1"></script>
-        <script defer src="js/planning.js?v=20261022-planning-1"></script>
-        <script defer src="js/index.js?v=20261022-planning-1"></script>
+        <script defer src="js/planning.js?v=quick-1"></script>
+        <script defer src="js/index.js?v=quick-4"></script>
     </head>
     <body>
         <a class="skip-link" href="#form1">跳到贷款方案</a>
         <header class="site-header">
-            <a class="brand" href="#"
-                ><span class="brand-mark" aria-hidden="true"
-                    ><svg viewBox="0 0 32 32">
-                        <path
-                            d="m5 15 11-9 11 9v12H5ZM12 27V17h8v10"
-                        /></svg></span
-                ><span>万户楼台<small>把未来，算清楚</small></span></a
-            >
+            <div class="brand-row">
+                <a class="brand" href="#">
+                    <span class="brand-mark" aria-hidden="true">
+                        <svg viewBox="0 0 32 32"><path d="m5 15 11-9 11 9v12H5ZM12 27V17h8v10" /></svg>
+                    </span>
+                    万户楼台
+                </a>
+                <span>首套商业房贷</span>
+            </div>
+            <div class="page-heading">
+                <h1>算一算月供</h1>
+                <p>先看合同上的三个数</p>
+                <svg class="house-art" aria-hidden="true" viewBox="0 0 170 141" fill="none">
+                    <defs><linearGradient id="wall" x2="0%" y2="100%"><stop stop-color="#93bbff"/><stop offset="1" stop-color="#d7e8ff"/></linearGradient></defs>
+                    <circle cx="97" cy="66" r="52" fill="#c2dbff"/><circle cx="45" cy="43" r="13" fill="#fff5ca"/>
+                    <path d="m5 73 43-22 31 16v59H5zm132-8 19-9 14 6v64h-33z" fill="#a9cbff"/>
+                    <path d="M12 80v14m9-18v14m9-18v14m124-20v40m9-36v40" stroke="#e5f1ff" stroke-width="3"/>
+                    <path d="M48 60 93 17l47 44v64H48z" fill="#f9fcff"/><path d="M93 17h26l45 43h-25z" fill="#7ca9f8"/>
+                    <path d="M140 60h20v65h-20z" fill="url(#wall)"/><path d="m41 64 52-52 52 52" stroke="#3d78dc" stroke-width="7" stroke-linejoin="round"/>
+                    <path d="M61 77h17v26H61zm46 0h17v26h-17z" fill="#a8ccff"/><path d="M70 77v26m45-26v26M61 87h17m29 0h17" stroke="white" stroke-width="2"/>
+                    <circle cx="93" cy="50" r="8" fill="#669cf4"/><path d="M85 125V98a9 9 0 0 1 18 0v27" fill="#457ddb"/>
+                    <path d="M44 106c-30 2-24-48-11-48s30 43 11 48M156 103c-22 0-17-41-6-41s24 39 6 41" fill="#6f9ce9"/><path d="m38 87 4 31m109-33 3 33" stroke="#3d70bf" stroke-width="2.3"/>
+                    <path d="M7 126c19-14 36-22 75-8l52-1q25-19 36-14v28H7" fill="#89b7fc"/>
+                </svg>
+            </div>
         </header>
         <main id="workspace" class="page-shell">
-            <section class="page-heading">
-                <div>
-                    <h1>房贷月供计算器</h1>
-                    <p>算清每期月供，安排提前还款。</p>
-                </div>
-            </section>
             <div class="workspace">
                 <aside class="plan-panel">
-                    <form id="form1" novalidate>
-                        <div class="panel-heading">
-                            <div>
-                                <span class="section-index">01</span>
-                                <h2>贷款信息</h2>
-                            </div>
-                            <span class="small-tag">人民币</span>
-                        </div>
+                    <form id="form1" aria-label="贷款信息" autocomplete="off" novalidate>
                         <div
                             id="errorMsg"
                             class="error-summary"
@@ -55,9 +61,9 @@
                             hidden
                         ></div>
                         <div class="form-section">
-                            <div class="field">
-                                <label for="amount">贷款本金</label>
-                                <div class="input-unit input-large">
+                            <div class="field loan-amount">
+                                <label for="amount">贷款金额</label>
+                                <label class="quick-input">
                                     <input
                                         id="amount"
                                         name="amount"
@@ -65,18 +71,25 @@
                                         inputmode="numeric"
                                         min="1"
                                         step="1"
+                                        aria-label="贷款金额（万元）"
+                                        aria-describedby="amount-hint"
                                         value="100"
                                         required
-                                    /><span>万元</span>
-                                </div>
+                                    /><span aria-hidden="true">万元</span>
+                                    <svg class="edit-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="m4 15 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1Z M14 5l5 5" />
+                                    </svg>
+                                </label>
+                                <p id="amount-hint" class="amount-hint"></p>
                             </div>
                             <div class="field-grid">
                                 <div class="field">
-                                    <label for="year">贷款期限</label>
-                                    <div class="input-unit">
+                                    <label for="year">贷款年限</label>
+                                    <label class="quick-input">
                                         <input
                                             id="year"
                                             name="year"
+                                            aria-label="贷款年限（年）"
                                             type="number"
                                             inputmode="numeric"
                                             min="1"
@@ -84,15 +97,16 @@
                                             step="1"
                                             value="30"
                                             required
-                                        /><span>年</span>
-                                    </div>
+                                        /><span aria-hidden="true">年</span>
+                                    </label>
                                 </div>
                                 <div class="field">
-                                    <label for="rate">初始年利率</label>
-                                    <div class="input-unit">
+                                    <label for="rate">最初年利率</label>
+                                    <label class="quick-input">
                                         <input
                                             id="rate"
                                             name="rate"
+                                            aria-label="最初年利率（百分比）"
                                             type="number"
                                             inputmode="decimal"
                                             min="0"
@@ -100,119 +114,88 @@
                                             step="0.001"
                                             placeholder="读取中…"
                                             required
-                                        /><span>%</span>
-                                    </div>
+                                        /><span aria-hidden="true">%</span>
+                                    </label>
                                 </div>
                             </div>
-                            <fieldset class="field">
-                                <legend>还款方式</legend>
-                                <div class="segmented">
-                                    <label
-                                        ><input
-                                            type="radio"
-                                            name="type"
-                                            value="1"
-                                            checked
-                                        /><span
-                                            >等额本息<small
-                                                >每月还款较稳定</small
-                                            ></span
-                                        ></label
-                                    ><label
-                                        ><input
-                                            type="radio"
-                                            name="type"
-                                            value="2"
-                                        /><span
-                                            >等额本金<small
-                                                >每月还款递减</small
-                                            ></span
-                                        ></label
-                                    >
-                                </div>
-                            </fieldset>
-                            <div class="field">
-                                <label for="firstPaymentDate"
-                                    >第一次还款日</label
-                                ><input
-                                    id="firstPaymentDate"
-                                    name="firstPaymentDate"
-                                    type="date"
-                                    min="2000-01-01"
-                                    max="2059-12-31"
-                                    required
-                                />
-                            </div>
-                            <div class="field">
-                                <label for="rateMode">利率方式</label
-                                ><select id="rateMode" name="rateMode">
-                                    <option value="LPR">随 LPR 调整</option>
-                                    <option value="FIXED">固定利率</option>
-                                </select>
-                            </div>
-                            <div id="floating-fields">
-                                <div class="field-grid">
-                                    <div class="field">
-                                        <label for="rateAdjustmentDay"
-                                            >重定价日</label
-                                        ><select
-                                            id="rateAdjustmentDay"
-                                            name="rateAdjustmentDay"
-                                        >
-                                            <option value="1">1 月 1 日</option>
-                                            <option value="2">
-                                                放贷日对应日
-                                            </option>
-                                        </select>
-                                    </div>
-                                    <div class="field">
-                                        <label for="repricingMonths"
-                                            >重定价周期</label
-                                        ><select
-                                            id="repricingMonths"
-                                            name="repricingMonths"
-                                        >
-                                            <option value="12">
-                                                每 12 个月
-                                            </option>
-                                            <option value="6">每 6 个月</option>
-                                            <option value="3">每 3 个月</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <p class="field-hint">
-                                    LPR 每月公布，贷款只在约定的调整日重定价。
-                                </p>
+                        </div>
+                        <div class="loan-options">
+                            <details class="method-settings">
+                                <summary>
+                                    <svg class="row-icon" aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5" />
+                                    </svg>
+                                    还款方式
+                                    <strong id="method-summary">等额本息</strong>
+                                </summary>
+                                <fieldset class="field segmented" aria-label="还款方式">
+                                    <label><input type="radio" name="type" value="1" checked />
+                                        <span>等额本息<small>每月差不多</small></span>
+                                    </label>
+                                    <label><input type="radio" name="type" value="2" />
+                                        <span>等额本金<small>先多后少</small></span>
+                                    </label>
+                                </fieldset>
+                            </details>
+                            <div class="field first-payment">
+                                <label for="firstPaymentDate">
+                                    <svg class="row-icon" aria-hidden="true" viewBox="0 0 24 24">
+                                        <rect x="3" y="5" width="18" height="16" rx="3" />
+                                        <path d="M7 3v4M17 3v4M3 10h18m-13 4h2m4 0h2M8 17h2" />
+                                    </svg>
+                                    首次扣款日
+                                </label>
+                                <input id="firstPaymentDate" name="firstPaymentDate" type="date"
+                                    min="2000-01-01" max="2059-12-31" required />
                             </div>
                         </div>
                         <div class="prepay-section">
-                            <div class="section-heading">
-                                <div>
-                                    <span class="section-index">02</span>
-                                    <h2>提前还款计划</h2>
-                                </div>
-                                <label class="switch"
-                                    ><input
-                                        id="prepayment-enabled"
-                                        type="checkbox"
-                                        aria-label="启用提前还款" /><span
-                                        aria-hidden="true"
-                                    ></span
-                                ></label>
+                            <div class="section-heading" id="prepayment-options" hidden>
+                                <h2>提前还款 <span id="record-count"></span></h2>
+                                <label><input id="prepayment-enabled" type="checkbox" />计入计算</label>
                             </div>
-                            <p class="field-hint" id="prepay-intro">
-                                加入一笔计划，看看能省多少利息。
-                            </p>
-                            <div id="prepayment-list" hidden></div>
-                            <button
-                                id="addPrepaymentBtn"
-                                type="button"
-                                class="add-button"
-                                hidden
-                            >
-                                <span aria-hidden="true">＋</span>
-                                添加一笔提前还款
+                            <button id="addPrepaymentBtn" type="button" class="add-button">
+                                <span id="prepay-intro">
+                                    <svg class="row-icon" aria-hidden="true" viewBox="0 0 24 24">
+                                        <path d="M20 10V8a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-2M3 9V6c0-1 .6-1.3 2-1.6L15 2v4"/>
+                                        <path d="M21 10h-5a3 3 0 0 0 0 6h5zM16 13h.2" />
+                                    </svg>
+                                    提前还款 <small>可添加多笔</small>
+                                </span>
+                                <span id="add-label">＋ 添加</span>
                             </button>
+                            <div id="prepayment-list" hidden></div>
+                        </div>
+                        <div class="form-tools">
+                            <details class="rate-settings">
+                                <summary>利率调整<span id="rate-summary">每年 1 月 1 日</span></summary>
+                                <fieldset class="field segmented choices" data-choice="rateMode">
+                                    <legend>利率方式</legend>
+                                    <label><input type="radio" name="rateMode" value="LPR" checked /><span>跟着 LPR 调整</span></label>
+                                    <label><input type="radio" name="rateMode" value="FIXED" /><span>固定利率</span></label>
+                                </fieldset>
+                                <div id="floating-fields">
+                                    <fieldset class="field segmented choices" data-choice="rateAdjustmentDay">
+                                        <legend>哪天调利率</legend>
+                                        <label><input type="radio" name="rateAdjustmentDay" value="1" checked /><span>1 月 1 日</span></label>
+                                        <label><input type="radio" name="rateAdjustmentDay" value="2" /><span>放款对应日</span></label>
+                                    </fieldset>
+                                    <fieldset class="field segmented choices" data-choice="repricingMonths">
+                                        <legend>多久调一次</legend>
+                                        <label><input type="radio" name="repricingMonths" value="12" checked /><span>每 12 个月</span></label>
+                                        <label><input type="radio" name="repricingMonths" value="6" /><span>每 6 个月</span></label>
+                                        <label><input type="radio" name="repricingMonths" value="3" /><span>每 3 个月</span></label>
+                                    </fieldset>
+                                    <p class="field-hint">
+                                        在贷款合同里找“重定价日”和“重定价周期”。LPR 每月公布，房贷按合同约定的时间调整。
+                                    </p>
+                                </div>
+                            </details>
+                            <div class="memory-controls">
+                                <label><input id="remember-loan" type="checkbox" />在本机记住贷款信息</label>
+                                <button type="button" class="text-button" id="clear-loan">清空重填</button>
+                            </div>
+                            <p id="memory-status" class="field-hint" role="status"></p>
                         </div>
                         <div class="form-actions">
                             <button
@@ -220,10 +203,10 @@
                                 class="primary-button"
                                 type="submit"
                             >
-                                <span class="button-label">计算还款方案</span
-                                ><span class="button-arrow" aria-hidden="true"
-                                    >→</span
-                                >
+                                <span class="button-label">查看月供</span>
+                                <svg aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M4 12h15M13 5l7 7-7 7" />
+                                </svg>
                             </button>
                         </div>
                     </form>
@@ -232,6 +215,7 @@
                     class="results-panel"
                     aria-labelledby="results-title"
                     aria-busy="false"
+                    hidden
                 >
                     <div class="results-heading">
                         <h2 id="results-title" tabindex="-1">还款总览</h2>
@@ -240,9 +224,11 @@
                             class="result-status"
                             role="status"
                             aria-live="polite"
-                            >正在计算示例方案…</span
-                        >
+                        ></span>
                     </div>
+                    <button type="submit" form="form1" id="recalculate" class="primary-button" hidden>重新计算</button>
+                    <div id="result-content" hidden>
+                    <p id="adopted-result" hidden></p>
                     <div class="overview-card">
                         <div class="overview-primary">
                             <span id="payment-caption">当前月供</span>
@@ -256,51 +242,110 @@
                         </div>
                         <div class="overview-divider"></div>
                         <div class="overview-secondary">
-                            <span>预计还清时间</span
+                            <div class="balance-line">还欠本金 <strong id="balance-amount">—</strong></div>
+                            <span>预计还清</span
                             ><strong><span id="payoff-date">—</span><small id="payoff-remaining"></small></strong>
                             <p id="duration-summary">按当前方案估算</p>
                         </div>
-                        <svg
-                            class="overview-art"
-                            viewBox="0 0 240 180"
-                            aria-hidden="true"
-                        >
-                            <path
-                                d="M10 150 78 80 129 115 232 15M10 170 78 100 129 135 232 35M65 180V112M114 180v-58M165 180V92M216 180V44"
-                            />
+                        <svg class="overview-art" viewBox="0 0 165 126" aria-hidden="true">
+                            <circle cx="96" cy="28" r="12" fill="currentColor"/>
+                            <path d="M0 99 53 63l31 20m-10-17 53-35 39 25M10 126V96l43-28 47 29v29M29 126V99l24-16 28 18v22M83 84V66l44-29 41 28M95 92V71l32-20 35 23M123 126V85l24-15 19 12M40 126v-22h14v22m48-44h10v11h-10z" fill="none" stroke="currentColor" />
                         </svg>
                     </div>
+                    <details class="planning-card" id="planning">
+                        <summary id="planning-title">
+                            <strong>提前还款能省多少？</strong>
+                            <span class="open-label">试算一下</span><span class="close-label">收起</span>
+                        </summary>
+                        <div class="planning-tabs" role="group" aria-label="选择试算方式">
+                            <button id="show-compare" type="button" aria-pressed="true">比较方案</button>
+                            <button id="show-goal" type="button" aria-pressed="false">降低月供</button>
+                            <button id="show-payoff" type="button" aria-pressed="false">早点还清</button>
+                        </div>
+                        <p id="planning-context" class="planning-context"></p>
+                        <form id="planning-form" novalidate autocomplete="off">
+                            <div class="planning-fields">
+                                <div class="field">
+                                    <label for="planning-date">准备哪天提前还？</label>
+                                    <input id="planning-date" type="date" required />
+                                </div>
+                                <div class="field" id="compare-amount">
+                                    <label for="planning-amount">这次准备还多少？</label>
+                                    <div class="input-unit">
+                                        <input id="planning-amount" type="number" inputmode="decimal" min="0.000001" step="0.000001" value="10" required />
+                                        <span>万元</span>
+                                    </div>
+                                    <p class="amount-hint"></p>
+                                    <div class="quick-amounts" aria-label="快捷金额"></div>
+                                </div>
+                                <div id="target-payment-field" class="field" hidden>
+                                    <label for="target-payment">还完这笔，下期月供想降到多少？</label>
+                                    <div class="input-unit">
+                                        <input id="target-payment" type="number" inputmode="decimal" min="0" step="0.01" required disabled />
+                                        <span>元</span>
+                                    </div>
+                                </div>
+                                <div id="target-payoff-field" class="field" hidden>
+                                    <label for="target-payoff">最晚哪天还清？</label>
+                                    <input id="target-payoff" type="date" disabled required />
+                                </div>
+                            </div>
+                            <button id="compare-btn" type="submit" class="primary-button" disabled>比较三种还法</button>
+                        </form>
+                        <div id="same-payment" hidden tabindex="-1" class="confirm-box">
+                            <p id="same-question"></p>
+                            <div id="replace-options"></div>
+                            <button id="new-payment" type="button" class="secondary-button">再还一笔</button>
+                        </div>
+                        <p id="planning-status" class="planning-status" tabindex="-1" role="status" aria-live="polite"></p>
+                        <div id="planning-error" class="planning-error" role="alert" tabindex="-1" hidden></div>
+                        <div id="goal-result" class="goal-result" hidden></div>
+                        <div id="scenario-results" hidden></div>
+                        <div id="scenario-chart-section" hidden>
+                            <div class="view-switch" role="group" aria-label="方案对比图内容">
+                                <button type="button" data-comparison-trend="repayment" aria-pressed="true">后续月供</button>
+                                <button type="button" data-comparison-trend="principal" aria-pressed="false">剩余本金</button>
+                            </div>
+                            <div id="scenario-chart" class="chart-host" role="img" aria-label="三种方案的后续月供或剩余本金对比，金额见上方方案"></div>
+                        </div>
+                    </details>
                     <div class="metric-grid">
-                        <article class="metric-card">
-                            <span>总还款</span
-                            ><strong id="total-payment">—</strong
-                            ><small>全期本金 + 利息，含提前还款</small>
-                        </article>
-                        <article class="metric-card">
-                            <span>总利息</span
-                            ><strong id="total-interest">—</strong
-                            ><small id="interest-ratio">占总还款 —</small>
-                        </article>
-                        <article class="metric-card">
-                            <span>累计已还总额</span
-                            ><strong id="paid-payment">—</strong
-                            ><small id="paid-payment-note">含已到日期的提前还款</small>
-                        </article>
-                        <article class="metric-card">
-                            <span>累计已还利息</span
-                            ><strong id="paid-interest">—</strong
-                            ><small id="paid-interest-note">按还款计划测算</small>
-                        </article>
-                        <article class="metric-card">
-                            <span>累计已还本金</span
-                            ><strong id="paid-principal">—</strong
-                            ><small id="paid-principal-note">含已到日期的提前还款</small>
-                        </article>
-                        <article class="metric-card">
-                            <span>当前剩余本金</span
-                            ><strong id="remaining-principal">—</strong
-                            ><small id="remaining-principal-note">按还款计划测算</small>
-                        </article>
+                        <section id="paid-summary" class="metric-group">
+                            <div class="metric-heading">
+                                <h3>还款进度</h3>
+                                <span id="paid-note"></span>
+                            </div>
+                            <div class="metric-card">
+                                <span>累计已还总额</span>
+                                <strong id="paid-payment">—</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>当前剩余本金</span>
+                                <strong id="remaining-principal">—</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>累计已还本金</span>
+                                <strong id="paid-principal">—</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>累计已还利息</span>
+                                <strong id="paid-interest">—</strong>
+                            </div>
+                        </section>
+                        <section id="total-summary" class="metric-group">
+                            <div class="metric-heading">
+                                <h3>从贷款到还清</h3>
+                                <span id="interest-ratio"></span>
+                            </div>
+                            <div class="metric-card">
+                                <span>总还款</span>
+                                <strong id="total-payment">—</strong>
+                            </div>
+                            <div class="metric-card">
+                                <span>总利息</span>
+                                <strong id="total-interest">—</strong>
+                            </div>
+                        </section>
                         <article
                             id="savings-card"
                             class="metric-card savings-card"
@@ -334,7 +379,7 @@
                             <p id="savings-note" class="savings-note">按相同利率与还款方式比较全期利息</p>
                         </article>
                     </div>
-                    <article class="chart-card schedule-card">
+                    <article id="schedule" class="chart-card schedule-card">
                         <div class="card-heading">
                             <div>
                                 <h3>每期还款明细</h3>
@@ -345,7 +390,7 @@
                                 class="secondary-button"
                                 disabled
                             >
-                                导出 CSV <span aria-hidden="true">↓</span>
+                                下载明细 <span aria-hidden="true">↓</span>
                             </button>
                         </div>
                         <div class="view-switch" role="group" aria-label="还款明细视图">
@@ -370,9 +415,12 @@
                                 切换为文本表格
                             </button>
                         </div>
+                        <p id="table-scroll-hint" hidden></p>
                         <div
                             id="schedule-table"
+                            role="region"
                             aria-label="支持框选复制的还款明细"
+                            aria-describedby="table-scroll-hint"
                         ></div>
                         <div
                             id="accessible-table"
@@ -383,70 +431,8 @@
                             hidden
                         ></div>
                         <p class="chart-footnote">
-                            历史金额按计划测算。完整明细支持左右滑动与框选复制，CSV 始终导出全部计划。
+                            下载明细包含全部还款计划。交互表格可框选复制。交互表格和下载文件里的余额已扣除下次月供前的提前还款。
                         </p>
-                    </article>
-                    <article class="chart-card planning-card" aria-labelledby="planning-title">
-                        <div class="card-heading">
-                            <div>
-                                <span class="section-index">下一步，怎么还更合适</span>
-                                <h3 id="planning-title">提前还款方案对比</h3>
-                            </div>
-                        </div>
-                        <p id="planning-context" class="planning-context">先计算贷款方案，再比较未来的还款选择。</p>
-                        <form id="planning-form" novalidate>
-                            <div class="planning-fields">
-                                <div class="field">
-                                    <label for="planning-date">计划提前还款日</label>
-                                    <input id="planning-date" type="date" required />
-                                </div>
-                                <div class="field">
-                                    <label for="planning-amount">提前还款金额</label>
-                                    <div class="input-unit">
-                                        <input id="planning-amount" type="number" inputmode="decimal" min="0.000001" step="0.000001" value="10" required />
-                                        <span>万元</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <button id="compare-btn" type="submit" class="primary-button" disabled>比较三种方案 <span aria-hidden="true">→</span></button>
-                            <details class="goal-planner">
-                                <summary>按目标计算，需要提前还多少？</summary>
-                                <div class="planning-fields">
-                                    <div class="field">
-                                        <label for="planning-goal">我想实现</label>
-                                        <select id="planning-goal">
-                                            <option value="PAYMENT">把首期月供降到目标金额</option>
-                                            <option value="PAYOFF">在指定日期前还清</option>
-                                        </select>
-                                    </div>
-                                    <div id="target-payment-field" class="field">
-                                        <label for="target-payment">提前还款后首期月供不超过</label>
-                                        <div class="input-unit">
-                                            <input id="target-payment" type="number" inputmode="decimal" min="0" step="0.01" required />
-                                            <span>元</span>
-                                        </div>
-                                    </div>
-                                    <div id="target-payoff-field" class="field" hidden>
-                                        <label for="target-payoff">希望最晚还清日期</label>
-                                        <input id="target-payoff" type="date" disabled required />
-                                    </div>
-                                </div>
-                                <p class="field-hint">使用上方计划提前还款日。等额本金也按提前还款后的首期月供作为目标。</p>
-                                <button id="solve-btn" type="button" class="secondary-button" disabled>计算所需提前还款额</button>
-                            </details>
-                        </form>
-                        <p id="planning-status" class="planning-status" role="status" aria-live="polite"></p>
-                        <div id="planning-error" class="planning-error" role="alert" tabindex="-1" hidden></div>
-                        <div id="goal-result" class="goal-result" hidden></div>
-                        <div id="scenario-results" class="scenario-grid" hidden></div>
-                        <div id="scenario-chart-section" hidden>
-                            <div class="view-switch" role="group" aria-label="方案对比图内容">
-                                <button type="button" data-comparison-trend="repayment" aria-pressed="true">后续月供</button>
-                                <button type="button" data-comparison-trend="principal" aria-pressed="false">剩余本金</button>
-                            </div>
-                            <div id="scenario-chart" class="chart-host" role="img" aria-label="三种方案的后续月供或剩余本金对比，金额见上方方案卡片"></div>
-                        </div>
-                        <p class="chart-footnote">保留已发生的提前还款及相同利率、还款方式变化，仅比较未来提前还本的选择。采用方案后将替换未来的提前还本计划。未来利率按本次计算条件测算。</p>
                     </article>
                     <article class="chart-card trend-card">
                         <div class="card-heading">
@@ -549,11 +535,26 @@
                             aria-label="每期本金与利息堆叠图"
                         ></div>
                     </details>
+                    </div>
                 </section>
+                <div class="results-guide">
+                    <svg aria-hidden="true" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="5" width="40" height="51" rx="7" fill="var(--tint)" />
+                        <path d="M19 18h20m-20 9h13m-13 9h7" />
+                        <circle cx="46" cy="45" r="15" fill="var(--surface)" />
+                        <path d="m40 45 4 4 8-9" />
+                    </svg>
+                    <p>填好左侧的贷款信息，点击<strong>“查看月供”</strong></p>
+                </div>
             </div>
         </main>
+        <nav class="mobile-actions" aria-label="快速操作" hidden>
+            <a href="#form1">修改贷款</a>
+            <a href="#planning-title">试算提前还款</a>
+            <a href="#schedule">查明细</a>
+        </nav>
         <footer class="site-footer">
-            <span>万户楼台 <span class="footer-divider">/</span> 房贷计算器</span>
+            <span>万户楼台 <span class="footer-divider">/</span> 房贷计算器<br />不含公积金和组合贷款</span>
             <figure class="contact">
                 <img
                     src="../QR_code.png"
@@ -694,26 +695,23 @@
                 </footer>
             </div>
         </dialog>
-        <template id="prepayment-template"
-            ><article class="prepayment-card">
-                <div class="prepayment-heading">
-                    <h3>提前还款 <span class="plan-number"></span></h3>
-                    <button
-                        type="button"
-                        class="remove-plan"
-                        aria-label="删除这笔提前还款"
-                    >
-                        删除
-                    </button>
-                </div>
+        <template id="prepayment-template">
+            <details class="prepayment-card">
+                <summary class="prepayment-heading">
+                    <span>第 <span class="plan-number"></span> 笔</span>
+                    <span class="plan-info">
+                        <strong class="plan-amount"></strong>
+                        <span class="plan-state"></span>
+                    </span>
+                </summary>
                 <div class="field-grid">
                     <div class="field">
-                        <label data-for="prepaymentDate">还款日期</label
+                        <label data-for="prepaymentDate">提前还款日期</label
                         ><input
                             name="prepaymentDate"
                             type="date"
                             min="2000-01-01"
-                            max="2059-12-31"
+                            max="2099-12-31"
                             required
                         />
                     </div>
@@ -729,15 +727,23 @@
                                 required
                             /><span>万元</span>
                         </div>
+                        <p class="amount-hint"></p>
+                        <div class="quick-amounts" aria-label="快捷金额"></div>
                     </div>
                 </div>
-                <div class="field">
-                    <label data-for="rateSource">执行年利率</label>
-                    <div class="rate-controls">
-                        <select name="rateSource">
-                            <option value="auto">自动计算</option>
-                            <option value="manual">手动填写</option>
-                        </select>
+                <fieldset class="field segmented strategy" data-choice="repaymentType">
+                    <legend>还款后怎么变？</legend>
+                    <label><input type="radio" value="1" /><span>缩短期限<small>月供不变</small></span></label>
+                    <label><input type="radio" value="2" checked /><span>月供减少<small>期限不变</small></span></label>
+                </fieldset>
+                <details class="extra-conditions">
+                    <summary>利率和还款方式 <span class="plan-summary"></span></summary>
+                    <div class="field">
+                        <fieldset class="field segmented choices" data-choice="rateSource">
+                            <legend>执行年利率</legend>
+                            <label><input type="radio" value="auto" checked /><span>自动计算</span></label>
+                            <label><input type="radio" value="manual" /><span>手动填写</span></label>
+                        </fieldset>
                         <div class="input-unit">
                             <input
                                 name="newRate"
@@ -751,26 +757,22 @@
                                 aria-label="提前还款后的年利率"
                             /><span>%</span>
                         </div>
+                        <p class="rate-hint field-hint" aria-live="polite">
+                            根据贷款条件自动估算
+                        </p>
                     </div>
-                    <p class="rate-hint field-hint" aria-live="polite">
-                        根据贷款条件与本地 LPR 历史计算
-                    </p>
+                    <fieldset class="field segmented choices" data-choice="newType">
+                        <legend>之后的还款方式</legend>
+                        <label><input type="radio" value="1" checked /><span>等额本息</span></label>
+                        <label><input type="radio" value="2" /><span>等额本金</span></label>
+                    </fieldset>
+                </details>
+                <div class="plan-actions">
+                    <button type="button" class="remove-plan">删除这笔</button>
+                    <button type="button" class="close-plan">收起记录</button>
+                    <button type="button" class="next-plan">＋ 再加一笔</button>
                 </div>
-                <div class="field">
-                    <label data-for="newType">之后的还款方式</label
-                    ><select name="newType">
-                        <option value="1">等额本息</option>
-                        <option value="2">等额本金</option>
-                    </select>
-                </div>
-                <div class="field">
-                    <label data-for="repaymentType">希望如何调整？</label
-                    ><select name="repaymentType">
-                        <option value="1">缩短期限，月供基本不变</option>
-                        <option value="2">减少月供，期限不变</option>
-                    </select>
-                </div>
-            </article></template
-        >
+            </details>
+        </template>
     </body>
 </html>

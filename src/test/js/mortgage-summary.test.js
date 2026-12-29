@@ -9,7 +9,7 @@ function summaryFor(data, today) {
     const nodes = new Map();
     function node(selector) {
         if (!nodes.has(selector)) nodes.set(selector, {
-            value: selector === "#rateMode" ? "FIXED" : "",
+            value: selector === '[data-choice="rateMode"] input:checked' ? "FIXED" : "",
             textContent: "", children: [], dataset: {}, hidden: false,
             querySelectorAll() { return []; }, addEventListener() {},
             setAttribute() {}, removeAttribute() {},
