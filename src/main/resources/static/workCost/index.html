@@ -1,489 +1,393 @@
-<!DOCTYPE html>
-<html lang="zh">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>这班上的值不值Online</title>
-    <link rel="icon" href="data:image/ico;base64,aWNv">
-    <link href="../calculator/css/bootstrap.min.css" type="text/css" rel="stylesheet"/>
-    <script src="../calculator/js/jquery.min.js" type="application/javascript"></script>
-    <script src="../calculator/js/bootstrap.bundle.min.js" type="application/javascript"></script>
-    <script src="../calculator/js/big.min.js" type="application/javascript"></script>
-    <link rel="stylesheet" type="text/css" href="css/index.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0c0d28">
+    <title>这班上得值不值？ · 打工人性价比计算器</title>
+    <link rel="icon" href="images/cat.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/index.css">
+    <script defer src="../calculator/js/big.min.js"></script>
+    <script defer src="js/portrait.js"></script>
+    <script defer src="js/health.js"></script>
+    <script defer src="js/fields.js"></script>
+    <script defer src="js/ranking.js"></script>
+    <script defer src="js/index.js"></script>
 </head>
 <body>
-<div id="errorMsg"></div>
-<div class="container">
-    <div class="row">
-        <div class="col-md-12" style="padding:2em 0;">
-            <div class="table-responsive">
-                <table class="table table-bordered table-striped" id="mytable">
-                    <thead>
-                    <tr>
-                        <td>影响因子</td>
-                        <td>数值（手动填写）</td>
-                        <td>说明</td>
-                    </tr>
-                    </thead>
-                    <tbody>
-                    <tr>
-                        <td>平均日薪酬</td>
-                        <td id="num1" class="input" onclick="cellClicked(this)"></td>
-                        <td>月薪÷22（元）</td>
-                    </tr>
-                    <tr>
-                        <td>工作时长</td>
-                        <td id="num2" class="input" onclick="cellClicked(this)"></td>
-                        <td>下班时间-上班时间（小时）</td>
-                    </tr>
-                    <tr>
-                        <td>通勤时长</td>
-                        <td id="num3" class="input" onclick="cellClicked(this)"></td>
-                        <td>上班通勤+下班通勤（小时）</td>
-                    </tr>
-                    <tr>
-                        <td>摸鱼时长</td>
-                        <td id="num4" class="input" onclick="cellClicked(this)"></td>
-                        <td>不干活+吃饭+午休（小时）</td>
-                    </tr>
-                    <tr>
-                        <td>学历系数</td>
-                        <td id="num5" class="select" onclick="cellClicked(this)"></td>
-                        <td>专科及以下 0.8<br>
-                            普通本科 1.0<br>
-                            985/211本科 1.2<br>
-                            普通硕士 1.4<br>
-                            985/211硕士 1.6<br>
-                            普通博士 1.8<br>
-                            985/211博士 2.0
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>工作环境系数</td>
-                        <td id="num6" class="select" onclick="cellClicked(this)"></td>
-                        <td>偏僻郊区工厂户外 0.8<br>
-                            市内工厂户外 0.9<br>
-                            普通 1.0<br>
-                            CBD/体制内 1.1
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>异性环境系数</td>
-                        <td id="num7" class="select" onclick="cellClicked(this)"></td>
-                        <td>很少 0.9<br>
-                            不多不少 1.0<br>
-                            很多 1.1
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>同事环境系数</td>
-                        <td id="num8" class="select" onclick="cellClicked(this)"></td>
-                        <td>SB很多 0.95<br>
-                            普通很多 1.0<br>
-                            优秀很多 1.05
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>职业资格系数</td>
-                        <td id="num9" class="select" onclick="cellClicked(this)"></td>
-                        <td>无要求 1<br>
-                            二级建造教资护士证券 1.05<br>
-                            一级建造法考医师注会 1.1<br>
-                            一级建筑岩土结构 1.15<br>
-                            主任医师、教授 1.2
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>上班时间系数</td>
-                        <td id="num10" class="select" onclick="cellClicked(this)"></td>
-                        <td>8:00以前 0.7<br>
-                            8:00-8:29 0.8<br>
-                            8:30-8:59 0.9<br>
-                            9:00-9:59 1.0<br>
-                            10:00及以后 1.1<br>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>休假系数</td>
-                        <td id="num11" class="select" onclick="cellClicked(this)"></td>
-                        <td>有寒暑假 1.3<br>
-                            上四休三（月休12天） 1.2<br>
-                            上二休一（月休10天）1.1<br>
-                            双休（月休8天） 1.0<br>
-                            大小周（月休6天） 0.8<br>
-                            单休（月休4天） 0.7<br>
-                            月双休（月休2天）0.6<br>
-                            不休（月休0天） 0.5
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>综合环境系数</td>
-                        <td id="num12">0.00</td>
-                        <td>不要改</td>
-                    </tr>
-                    </tbody>
-                </table>
+<header class="hero">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="wrap">
+        <div class="bar">
+            <div class="brand"><img src="images/cat.svg" width="36" height="32" alt="">打工人性价比计算器</div>
+            <button id="rules-button" type="button" aria-haspopup="dialog">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1Zm0 0v14"/>
+                </svg>
+                评分规则
+            </button>
+        </div>
+        <div class="intro">
+            <div class="hearts" aria-hidden="true">
+                <svg viewBox="0 0 43 11" fill="currentColor">
+                    <g id="heart"><path d="M1 1h4v1h2V1h4v1h1v4h-1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1V6H0V2h1Z"/>
+                    <path fill="#ffb8ca" d="M2 2h2v1H3v1H2z"/><path fill="#cd346f" d="M1 5h1v1h1v1h1v1h1v1h2V8h1V7h1V6h1V5h1V3h1v3h-1v1h-1v1H9v1H8v1H7v1H5v-1H4V9H3V8H2V7H1z"/></g>
+                    <use href="#heart" x="15.5"/><use href="#heart" x="31"/>
+                </svg>
             </div>
+            <h1><img src="images/title.svg" width="482" height="63" alt="这班上得值不值？"></h1>
+            <p>测测真实时薪，领取你的打工人体检报告。</p>
         </div>
     </div>
-</div>
+</header>
 
-<div class="result-container">
-    <div class="row">
-        <div class="col-md-12" style="padding:2em 0;">
-            <div class="table-responsive">
-                <table class="table table-bordered" id="result-table">
-                    <tbody>
-                    <tr>
-                        <td rowspan="3">
-                            <div style="margin-bottom: 5px;">工作性价比</div>
-                            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#staticBackdrop">
-                                什么档次
-                            </button>
-                            <div style="margin-top: 5px;">↑可以点↑</div>
-                        </td>
-                        <td id="resultDesc"></td>
-                        <td rowspan="3">
-                            小于0.8很惨<br>
-                            大于0.8一般<br>
-                            大于1.5不错<br>
-                            大于2很爽<br>
-                            大于4爽到爆
-                        </td>
-                    </tr>
-                    <tr>
-                        <td id="resultPercent"></td>
-                    </tr>
-                    <tr>
-                        <td id="result">0.00</td>
-                    </tr>
-                    </tbody>
-                </table>
-            </div>
+<main class="wrap workspace">
+    <form id="calculator" aria-label="工作信息" autocomplete="off" novalidate>
+        <div class="switch depth" role="group" aria-label="测算模式">
+            <label>
+                <input type="radio" name="depth" value="quick" checked>
+                <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M14 2 4 14h7l-1 8 10-13h-7z"/>
+                </svg>快速测算</span>
+            </label>
+            <label>
+                <input type="radio" name="depth" value="deep">
+                <span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="m12 2 10 7-4 12H6L2 9zM12 2v10M2 9l10 3 10-3M6 21l6-9 6 9"/>
+                </svg>深度测算</span>
+            </label>
         </div>
-    </div>
-</div>
-
-<div class="modal fade" id="staticBackdrop" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="staticBackdropLabel">告知</h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+        <div id="deep-shortcut" hidden>
+            <span>可补充奖金、加班和工作感受</span>
+            <button type="button">去填写<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M12 4v16m-6-6 6 6 6-6"/>
+            </svg></button>
+        </div>
+        <section class="panel basics" aria-labelledby="basic-title">
+            <div class="panel-header">
+                <h2 id="basic-title">
+                    <svg aria-hidden="true" class="pixel" viewBox="0 0 22 22">
+                        <path fill="#d47a25" d="M11 3h8v1h2v14h-2v1H9V4h2Z"/>
+                        <path fill="#ffb529" d="M9 5h11v3H9zm0 5h11v3H9zm0 5h11v2H9z"/>
+                        <path fill="#ffed8c" d="M11 2h8v1h2v2h-2v1h-8V5H9V3h2Zm5 5h2v1h-2zm0 4h2v2h-2zm0 5h2v1h-2z"/>
+                        <path fill="#eb9022" stroke="#202039" stroke-width="1.5" d="M4 7h7v2h2v2h1v6h-2v2h-2v1H4v-1H2v-2H1v-7h2V8h1Z"/>
+                        <path fill="#ffdb4a" d="M4 7h6v1h2v2h1v6h-1v2h-2v1H4v-1H2v-2H1v-6h1V8h2Z"/>
+                        <path fill="#fff3ab" d="M4 7h6v1H5v1H3v2H2v4H1v-5h1V8h2z"/>
+                        <path fill="#d97e17" d="M6 10h2v6H6z"/>
+                    </svg>
+                    到手薪资与时间
+                </h2>
+                <button class="text-button" id="reset-button" type="button">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6"/>
+                    </svg>恢复示例
                 </button>
             </div>
-            <div class="modal-body">
-                是否同意将你的结果发送到服务器并保存，参与所有人的排名？
+            <div class="pay-row">
+                <div class="switch" role="group" aria-label="薪资单位">
+                    <label><input type="radio" name="unit" value="monthly" checked><span>月薪</span></label>
+                    <label><input type="radio" name="unit" value="daily"><span>日薪</span></label>
+                </div>
+                <div>
+                    <label class="box salary">
+                        <span aria-hidden="true">¥</span>
+                        <input id="pay" inputmode="decimal" value="12000" aria-label="月薪（元）" aria-describedby="conversion pay-error">
+                        <span>元</span>
+                    </label>
+                    <p id="pay-error" class="error"></p>
+                </div>
+                <span id="conversion"></span>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="disagree">不同意</button>
-                <button type="button" class="btn btn-primary" id="agree">同意</button>
+            <div class="time-row work">
+                <label for="work-hours">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l4 2.5"/>
+                    </svg>
+                    工作时长<small id="work-hint">从上班到下班</small>
+                </label>
+                <input type="range" aria-label="调整每天工作小时数" min="0.25" max="24" step="0.25" value="9">
+                <label class="box">
+                    <input id="work-hours" inputmode="decimal" value="9" aria-describedby="work-hint work-error">
+                    <span>小时</span>
+                </label>
+                <p class="error" id="work-error"></p>
+            </div>
+            <div class="time-row commute">
+                <label for="commute-hours">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <rect x="5" y="2.5" width="14" height="15" rx="3"/><path d="M5 11h14M8 17.5l-3 4m11-4 3 4M9 14.3h.1m5.9 0h.1M10 6h4"/>
+                    </svg>
+                    通勤时长<small id="commute-hint">到岗日往返</small>
+                </label>
+                <input type="range" aria-label="调整每天通勤小时数" min="0" max="6" step="0.25" value="1">
+                <label class="box">
+                    <input id="commute-hours" inputmode="decimal" value="1" aria-describedby="commute-hint commute-error">
+                    <span>小时</span>
+                </label>
+                <p class="error" id="commute-error"></p>
+            </div>
+            <div class="time-row rest">
+                <label for="rest-hours">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 9h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5ZM17 10h1a3.5 3.5 0 0 1 0 7h-1M6 3v2m4-3v3m4-2v2"/>
+                    </svg>
+                    摸鱼时长<small id="rest-hint">含吃饭和午休</small>
+                </label>
+                <input type="range" aria-label="调整每天摸鱼小时数" min="0" max="9" step="0.25" value="2">
+                <label class="box">
+                    <input id="rest-hours" inputmode="decimal" value="2" aria-describedby="rest-hint rest-error">
+                    <span>小时</span>
+                </label>
+                <p class="error" id="rest-error"></p>
+            </div>
+        </section>
+
+        <section class="panel conditions" aria-labelledby="conditions-title">
+            <h2 id="conditions-title">
+                <svg class="pixel" aria-hidden="true" viewBox="0 0 22 22">
+                    <path fill="#ac98ff" d="M7 2h8v5h-2V4H9v3H7z"/>
+                    <path fill="#7755db" d="M2 6h18v1h1v12h-1v1H2v-1H1V7h1z"/>
+                    <path fill="#ad96ff" d="M1 7h20v5H1zm2 6h16v5H3z"/>
+                    <path fill="#d6caff" d="M2 6h18v1H2zM1 7h2v4H1z"/>
+                    <path fill="#4a348d" d="M1 11h20v2H1z"/><path fill="#ffce5d" d="M9 10h4v5H9z"/>
+                    <path fill="#fff1ba" d="M9 10h4v2H9z"/>
+                </svg>
+                工作条件
+            </h2>
+            <div class="options">
+                <label>上班时间
+                    <select id="num10">
+                        <option value="0.7">08:00 以前</option>
+                        <option value="0.8">08:00 – 08:29</option>
+                        <option value="0.9">08:30 – 08:59</option>
+                        <option value="1" selected>09:00 – 09:59</option>
+                        <option value="1.1">10:00 及以后</option>
+                    </select>
+                </label>
+                <label>休假制度
+                    <select id="num11">
+                        <option value="1.3">寒暑假 · 月均上 16 天</option>
+                        <option value="1.2">上四休三 · 月休 12 天</option>
+                        <option value="1.1">上二休一 · 月休 10 天</option>
+                        <option value="1" selected>双休 · 月休 8 天</option>
+                        <option value="0.8">大小周 · 月休 6 天</option>
+                        <option value="0.7">单休 · 月休 4 天</option>
+                        <option value="0.6">月双休 · 月休 2 天</option>
+                        <option value="0.5">不休</option>
+                    </select>
+                </label>
+                <label>工作环境
+                    <select id="num6">
+                        <option value="0.8">条件较艰苦</option>
+                        <option value="0.9">不太舒适</option>
+                        <option value="1" selected>普通</option>
+                        <option value="1.1">舒适便利</option>
+                    </select>
+                </label>
+                <label>同事氛围
+                    <select id="num8">
+                        <option value="0.95">难相处的多</option>
+                        <option value="1" selected>普普通通</option>
+                        <option value="1.05">互相支持</option>
+                    </select>
+                </label>
+            </div>
+        </section>
+
+        <fieldset id="deep-fields" hidden disabled>
+            <legend>深度测算 <small>选填，按实际情况补充</small></legend>
+            <details class="panel" open>
+                <summary>收入与开销</summary>
+                <p>按月填写实际收支，工资里已算过的不用重复填。</p>
+                <div class="options" id="income-fields"></div>
+                <div class="perks" role="group" aria-label="公司福利">
+                    <span>公司福利</span>
+                    <label><input type="checkbox">包餐</label>
+                    <label><input type="checkbox">住宿</label>
+                    <label><input type="checkbox">补充医疗</label>
+                    <label><input type="checkbox">健身</label>
+                </div>
+            </details>
+            <details class="panel">
+                <summary>时间与自由度</summary>
+                <p>只填下班后的额外工时，居家日免通勤。</p>
+                <div class="options" id="schedule-fields"></div>
+            </details>
+            <details class="panel">
+                <summary>精神状态与氛围</summary>
+                <div class="options" id="feeling-fields"></div>
+            </details>
+            <details class="panel">
+                <summary>成长与前景</summary>
+                <div class="options" id="growth-fields">
+                    <label>职业资格（仅画像）
+                        <select id="num9">
+                            <option value="1" selected>无要求</option>
+                            <option value="1.05">二建、教资、护士、证券</option>
+                            <option value="1.1">一建、法考、医师、注会</option>
+                            <option value="1.15">一级建筑、岩土、结构</option>
+                            <option value="1.2">主任医师、教授</option>
+                        </select>
+                    </label>
+                </div>
+            </details>
+        </fieldset>
+    </form>
+
+    <aside class="panel report" id="report" aria-labelledby="report-title">
+        <div class="panel-header">
+            <h2 id="report-title">
+                <svg class="pixel" aria-hidden="true" viewBox="0 0 22 22">
+                    <path fill="#ffab25" d="M1 4h20v6h-2v2h-3v-2h2V9h1V6H3v3h1v1h2v2H3v-2H1zm8 9h4v5H9zM6 18h10v2H6z"/>
+                    <path fill="#ffda55" d="M5 2h12v9h-2v2h-2v2H9v-2H7v-2H5zm2 15h8v2H7z"/>
+                    <path fill="#fff6a5" d="M5 2h12v2H5zm1 2h2v6H6z"/>
+                    <path fill="#ed8a19" d="M10 5h2v2h2v1h-1v2h-1V9h-2v1H9V8H8V7h2z"/>
+                </svg>
+                工作性价比
+            </h2>
+            <span id="mode">待揭晓</span>
+        </div>
+        <button type="submit" form="calculator" id="reveal" aria-haspopup="dialog">
+            <span class="showcase" aria-hidden="true">
+                <span class="beams"></span>
+                <span class="sprite"></span>
+            </span>
+            <strong id="report-name">你是哪种打工人？</strong>
+            <span id="report-hint">生成专属画像、真实时薪和五维雷达图</span>
+            <span class="primary">
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <rect x="4" y="2" width="16" height="20" rx="2"/>
+                    <path d="M8 6h8v3H8zM8 13h.1m3.9 0h.1m3.9 0h.1M8 17h.1m3.9 0h.1m3.9-4v4"/>
+                </svg>
+                <span class="reveal-label">开始测算</span>
+            </span>
+        </button>
+        <p class="local-only">测算仅在本机完成</p>
+    </aside>
+    <div class="mobile-bar" hidden>
+        <span class="mobile-title"><span class="sprite" aria-hidden="true"></span><span id="mobile-title">工作性价比</span></span>
+        <button type="submit" form="calculator" class="primary reveal-label" aria-haspopup="dialog">开始测算</button>
+    </div>
+</main>
+
+<dialog id="stage" aria-labelledby="reveal-title">
+    <div id="effects" aria-hidden="true"></div>
+    <div class="prize">
+        <div class="close-bar">
+            <button type="button" class="close" aria-label="关闭报告" autofocus>
+                <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+        </div>
+        <div class="identity">
+            <h2 id="reveal-title"></h2>
+            <div class="showcase" aria-hidden="true">
+                <div class="beams"></div>
+                <div class="sprite"></div>
+            </div>
+            <div id="revealed" role="status" aria-atomic="true" hidden>
+                <h3 id="portrait-title"></h3>
+                <p id="comment"></p>
+                <div id="traits"></div>
+                <div class="scoreline">
+                    <span>工作性价比</span>
+                    <strong id="result"></strong>
+                    <span id="resultDesc"></span>
+                </div>
             </div>
         </div>
+        <section id="checkup" aria-labelledby="checkup-title" hidden>
+            <div class="panel-header">
+                <h2 id="checkup-title">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M2 12h5l3-8 4 16 3-8h5"/>
+                    </svg>打工人体检报告
+                </h2>
+                <span id="report-mode"></span>
+            </div>
+            <svg id="radar" role="img" viewBox="0 0 320 212" aria-label="五维雷达图">
+                <defs>
+                    <linearGradient id="radar-fill" x2="0" y2="1">
+                        <stop stop-color="#53ffdf" stop-opacity=".55"/>
+                        <stop offset="1" stop-color="#7182ff" stop-opacity=".32"/>
+                    </linearGradient>
+                </defs>
+                <g id="radar-grid"></g>
+                <polygon id="radar-area" fill="url(#radar-fill)" stroke="#72f6dc" stroke-width="2"/>
+                <g id="radar-points"></g>
+            </svg>
+            <button type="button" id="deepen" hidden>
+                <span>精神和成长默认各 50 分</span>
+                <strong>去深度测算<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="m9 6 6 6-6 6"/>
+                </svg></strong>
+            </button>
+            <div class="battery"><strong id="battery-title">精神电量</strong><span aria-hidden="true"><i id="charge"></i></span><strong id="energy"></strong></div>
+            <div class="stats">
+                <div>真实时薪<strong id="hourly"></strong></div>
+                <div>日均投入<strong id="total"></strong></div>
+                <div>年通勤<strong id="annual-commute"></strong></div>
+            </div>
+            <p id="insight"></p>
+            <p id="breakdown"></p>
+        </section>
+        <div id="actions" hidden>
+            <div class="prize-actions">
+                <button type="button" id="poster">
+                    <svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                    保存画像
+                </button>
+                <button type="button" class="primary" id="rank" aria-haspopup="dialog">
+                    <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M3 20V10h6v10m0 0V4h6v16m0 0v-7h6v7M2 20h20"/>
+                    </svg>
+                    <span>参与全网排名</span>
+                </button>
+            </div>
+            <p id="rank-status" role="status"></p>
+            <p id="poster-status" role="status"></p>
+        </div>
     </div>
-</div>
+</dialog>
 
-<img src="../QR_code.png" class="rounded mx-auto d-block" style="width:30%">
+<dialog id="preview" aria-labelledby="preview-title">
+    <h2 id="preview-title">长按图片保存画像</h2>
+    <img alt="打工人画像分享图">
+    <form method="dialog"><button class="primary">返回报告</button></form>
+</dialog>
 
+<footer class="wrap">
+    <span>趣味测算，仅供参考</span>
+    <button type="button" id="contact-button" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h6v6H3zm12 0h6v6h-6zM3 15h6v6H3zm12 0h2v2h-2zm5 0v5h-5"/></svg>
+        万户楼台 · 联系与反馈
+    </button>
+</footer>
 
-<script type="text/javascript">
+<dialog id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title" tabindex="-1" autofocus>评分规则</h2>
+    <p class="formula">收入回报 35% · 时间自由 25% · 精神状态 20% · 工作舒适 10% · 成长潜力 10%</p>
+    <p>真实时薪 =（到手月薪 + 年终奖月均额 + 月补贴 − 月开销）÷ 月投入小时。每天计入在岗时间、实际往返和额外加班。</p>
+    <p>月薪和日薪按所选休假制度折算。带薪年假只减工时，居家办公只减通勤。早上班会降低时间自由分，摸鱼计入舒适度。</p>
+    <p>净收入为负时，评级为“倒贴上班”，综合分最高 45 分。雷达图仍展示各项实际得分。</p>
+    <p>两种模式共用百分制，未填的主观项取中性值。旧记录按快速模式重算，资料不足的不参与新排名。</p>
+    <h3>性价比评级</h3>
+    <dl id="levels"></dl>
+    <form method="dialog"><button class="primary">知道了</button></form>
+</dialog>
 
-    let result = 0.00;
-    let activeCell = null;
+<dialog id="consent" aria-labelledby="consent-title" aria-describedby="consent-info">
+    <h2 id="consent-title">参与全网排名？</h2>
+    <p id="consent-info">确认后将保存当前信息，参与全网排名。</p>
+    <form method="dialog">
+        <button autofocus>取消</button>
+        <button id="agree" type="button" class="primary">同意并参与</button>
+    </form>
+</dialog>
 
-    validated();
-
-    $('#agree').on('click', function(){
-        document.getElementById("disagree").click();
-
-        let num1 = Number($('#num1').text());
-        let num2 = Number($('#num2').text());
-        let num3 = Number($('#num3').text());
-        let num4 = Number($('#num4').text());
-        let num5 = Number(num5Map.get($('#num5').text()));
-        let num6 = Number(num6Map.get($('#num6').text()));
-        let num7 = Number(num7Map.get($('#num7').text()));
-        let num8 = Number(num8Map.get($('#num8').text()));
-        let num9 = Number(num9Map.get($('#num9').text()));
-        let num10 = Number(num10Map.get($('#num10').text()));
-        let num11 = Number(num11Map.get($('#num11').text()));
-
-        if (result === 'NaN' || result === 0.00) {
-            return;
-        }
-        $.ajax({
-            method: 'GET',
-            url: '/workCost/getPercent?result=' + result,
-            dataType: 'json',
-            contentType: 'application/json;charset=UTF-8'
-        }).done(function (response) {
-            if (response.code == 200) {
-                // 数据提交成功后处理返回结果
-                $('#resultPercent').html(`您已击败<br><span style="color: #f63e3e">${response.data}</span><br>的打工人`)
-            }
-        });
-        $.ajax({
-            method: 'POST',
-            url: '/workCost/save',
-            dataType: 'json',
-            contentType: 'application/json;charset=UTF-8',
-            data: JSON.stringify({
-                num1: num1,
-                num2: num2,
-                num3: num3,
-                num4: num4,
-                num5: num5,
-                num6: num6,
-                num7: num7,
-                num8: num8,
-                num9: num9,
-                num10: num10,
-                num11: num11,
-                result: result
-            }),
-        }).done(function (response) {
-            if (response.code == 602) {
-                // 数据提交失败后处理
-                $('#errorMsg').html('<div class="alert alert-danger alert-dismissible fade show" role="alert"><strong>输入错误！</strong>'+response.data+'<button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button></div>').show();
-            }
-        });
-    });
-
-    function cellClicked(cell) {
-        if (activeCell === cell) {
-            console.log("相同的不处理");
-            return;
-        } else {
-            let $cell = $(activeCell);
-            if ($cell.attr('status') === 'editing') {
-                let cont;
-                if (activeCell.className === 'input') {
-                    cont = $cell.find('input').val();
-                } else if (activeCell.className === 'select') {
-                    cont = $cell.find('select').val();
-                }
-                $cell.html(cont);
-                $cell.attr('status', '');
-            }
-        }
-
-        let $cell = $(cell);
-        if ($cell.attr('status') === 'editing') {
-            console.log("已经编辑中的不处理");
-            return;
-        }
-
-        let div = getInsertDiv(cell);
-        $cell.html(div);
-        $cell.attr('status', 'editing');
-        activeCell = cell;
-    }
-
-    let num5Map = new Map();
-    num5Map.set('专科及以下', 0.8);
-    num5Map.set('普通本科', 1.0);
-    num5Map.set('985/211本科', 1.2);
-    num5Map.set('普通硕士', 1.4);
-    num5Map.set('985/211硕士', 1.6);
-    num5Map.set('普通博士', 1.8);
-    num5Map.set('985/211博士', 2.0);
-
-    let num6Map = new Map();
-    num6Map.set('偏僻郊区工厂户外', 0.8);
-    num6Map.set('市内工厂户外', 0.9);
-    num6Map.set('普通', 1.0);
-    num6Map.set('CBD/体制内', 1.1);
-
-    let num7Map = new Map();
-    num7Map.set('很少', 0.9);
-    num7Map.set('不多不少', 1.0);
-    num7Map.set('很多', 1.1);
-
-    let num8Map = new Map();
-    num8Map.set('SB很多', 0.95);
-    num8Map.set('普通很多', 1.0);
-    num8Map.set('优秀很多', 1.05);
-
-    let num9Map = new Map();
-    num9Map.set('无要求', 1.0);
-    num9Map.set('二级建造教资护士证券', 1.05);
-    num9Map.set('一级建造法考医师注会', 1.1);
-    num9Map.set('一级建筑岩土结构', 1.15);
-    num9Map.set('主任医师、教授', 1.2);
-
-    let num10Map = new Map();
-    num10Map.set('8:00以前', 0.7);
-    num10Map.set('8:00-8:29', 0.8);
-    num10Map.set('8:30-8:59', 0.9);
-    num10Map.set('9:00-9:59', 1.0);
-    num10Map.set('10:00及以后', 1.1);
-
-    let num11Map = new Map();
-    num11Map.set('有寒暑假', 1.3);
-    num11Map.set('上四休三', 1.2);
-    num11Map.set('上二休一', 1.1);
-    num11Map.set('双休', 1.0);
-    num11Map.set('大小周', 0.8);
-    num11Map.set('单休', 0.7);
-    num11Map.set('月双休', 0.6);
-    num11Map.set('不休', 0.5);
-
-    function getInsertDiv(cell) {
-        let cont = $(cell).html();
-        let div;
-        if (cell.className === 'input') {
-            div = '<input class="form-control form-control-sm" value="' + cont + '">';
-        } else if (cell.className === 'select') {
-            div = '<select class="form-control form-control-sm">'
-            let keys = [];
-            if (cell.id === 'num5') {
-                keys = num5Map.keys();
-            } else if (cell.id === 'num6') {
-                keys = num6Map.keys();
-            } else if (cell.id === 'num7') {
-                keys = num7Map.keys();
-            } else if (cell.id === 'num8') {
-                keys = num8Map.keys();
-            } else if (cell.id === 'num9') {
-                keys = num9Map.keys();
-            } else if (cell.id === 'num10') {
-                keys = num10Map.keys();
-            } else if (cell.id === 'num11') {
-                keys = num11Map.keys();
-            }
-            for (let key of keys) {
-                div += `<option ${cont === key ? 'selected' : ''}>${key}</option>`;
-            }
-
-        }
-        return div;
-    }
-
-    function validated() {
-        let num1 = document.getElementById('num1');
-        num1.addEventListener('input', function (e) {
-            const value = e.target.value;
-            const regex = /^\d+(\.\d{1,2})?$|^[1-9]\d*$/;
-            if (!regex.test(value)) {
-                e.target.value = value.replace(/[^\d.]/g, '');
-                if (value.split('.').length > 1 && value.split('.')[1].length > 2) {
-                    e.target.value = new Big(parseFloat(value)).toFixed(2);
-                }
-            }
-        });
-        let num2 = document.getElementById('num2');
-        num2.addEventListener('input', function (e) {
-            const value = e.target.value;
-            const regex = /^\d+(\.\d{1,2})?$|^[1-9]\d*$/;
-            if (!regex.test(value)) {
-                e.target.value = value.replace(/[^\d.]/g, '');
-                if (value.split('.').length > 1 && value.split('.')[1].length > 2) {
-                    e.target.value = new Big(parseFloat(value)).toFixed(2);
-                }
-            }
-            let num = parseFloat(value);
-            if (num > 24) {
-                e.target.value = 24;
-            }
-        });
-        let num3 = document.getElementById('num3');
-        num3.addEventListener('input', function (e) {
-            const value = e.target.value;
-            const regex = /^\d+(\.\d{1,2})?$|^[1-9]\d*$/;
-            if (!regex.test(value)) {
-                e.target.value = value.replace(/[^\d.]/g, '');
-                if (value.split('.').length > 1 && value.split('.')[1].length > 2) {
-                    e.target.value = new Big(parseFloat(value)).toFixed(2);
-                }
-            }
-            let num = parseFloat(value);
-            if (num > 24) {
-                e.target.value = 24;
-            }
-        });
-        let num4 = document.getElementById('num4');
-        num4.addEventListener('input', function (e) {
-            const value = e.target.value;
-            const regex = /^\d+(\.\d{1,2})?$|^[1-9]\d*$/;
-            if (!regex.test(value)) {
-                e.target.value = value.replace(/[^\d.]/g, '');
-                if (value.split('.').length > 1 && value.split('.')[1].length > 2) {
-                    e.target.value = new Big(parseFloat(value)).toFixed(2);
-                }
-            }
-            let num = parseFloat(value);
-            if (num > 24) {
-                e.target.value = 24;
-            }
-        });
-    }
-
-
-    $(document).click(function(event) {
-        if (!$(event.target).is('input') && !$(event.target).is('select') &&  activeCell !== event.target) {
-            let $activeCell = $(activeCell);
-            if ($activeCell.attr('status') !== 'editing') {
-                console.log("非编辑中的不取消");
-                return;
-            }
-
-            let cont
-            if (activeCell.className === 'input') {
-                cont = $activeCell.find('input').val();
-            } else if (activeCell.className === 'select') {
-                cont = $(activeCell).find('select').val();
-            }
-            $activeCell.html(cont);
-            $activeCell.attr('status', '');
-            activeCell = null;
-        }
-
-        let num1 = Number($('#num1').text());
-        let num2 = Number($('#num2').text());
-        let num3 = Number($('#num3').text());
-        let num4 = Number($('#num4').text());
-        let num5 = Number(num5Map.get($('#num5').text()));
-        let num6 = Number(num6Map.get($('#num6').text()));
-        let num7 = Number(num7Map.get($('#num7').text()));
-        let num8 = Number(num8Map.get($('#num8').text()));
-        let num9 = Number(num9Map.get($('#num9').text()));
-        let num10 = Number(num10Map.get($('#num10').text()));
-        let num11 = Number(num11Map.get($('#num11').text()));
-
-        // 综合环境系数
-        let factor = num6 * num7 * num8;
-        $('#num12').html(factor.toFixed(2));
-        // 分母
-        let denominator = 35 * (num2 + num3 - 0.5 * num4 + 0.1) * num5 * num9 * num10;
-
-        if (denominator === 0) {
-            result = 0;
-        } else {
-            result = num1 * factor * num11 / denominator;
-        }
-        if (result >= 100) {
-            $('#resultDesc').html("你是老板");
-        } else if (result >= 10) {
-            $('#resultDesc').html("神！工作");
-        } else if (result >= 4) {
-            $('#resultDesc').html("爽到爆");
-        } else if (result >= 2) {
-            $('#resultDesc').html("很爽");
-        } else if (result >= 1.5) {
-            $('#resultDesc').html("不错");
-        } else if (result >= 0.8) {
-            $('#resultDesc').html("一般");
-        } else if (result < 0.8) {
-            $('#resultDesc').html("很惨");
-        }
-        result = result.toFixed(2);
-        $('#result').html(result);
-        if (result === 'NaN' || result === 0.00) {
-            return;
-        }
-    });
-</script>
+<dialog id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">万户楼台 · 联系与反馈</h2>
+    <img src="../QR_code.png" loading="lazy" width="200" height="200" alt="万户楼台公众号二维码">
+    <form method="dialog"><button class="primary">关闭</button></form>
+</dialog>
 </body>
 </html>
